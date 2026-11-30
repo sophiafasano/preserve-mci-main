@@ -18,7 +18,7 @@ import { calculateSleepAnalytics } from '../../utils/sleepAnalytics';
 import PatientLayout from './PatientLayout';
 
 export default function SleepAnalytics() {
-  const { logs } = useSleepLogs();
+  const { sleepLogs } = useSleepLogs();
 
   const sampleLogs = useMemo(() => {
     const now = new Date();
@@ -38,9 +38,9 @@ export default function SleepAnalytics() {
     });
   }, []);
 
-  const isSamplePreview = logs.length === 0;
+  const isSamplePreview = sleepLogs.length === 0;
 
-  const analyticsSource = isSamplePreview ? sampleLogs : logs;
+  const analyticsSource = isSamplePreview ? sampleLogs : sleepLogs;
   const analytics = useMemo(() => calculateSleepAnalytics(analyticsSource), [analyticsSource]);
 
   const getInsightIcon = (type: string) => {

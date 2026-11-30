@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useReminders } from '../hooks/useReminders';
 import { useSleepLogs } from '../hooks/useSleepLogs';
+import { useDietLogs } from '../hooks/useDietLogs';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -127,7 +128,7 @@ export default function HeartHealthModulesOverview() {
   const [summary, setSummary] = useState<ModulesSummary>(emptySummary);
   const [expandedResourceIds, setExpandedResourceIds] = useState<Record<string, boolean>>({});
   const quickActions = [
-    { label: "Log Wellness", icon: Moon, action: 'log-sleep' },
+    //{ label: "Log Wellness", icon: Moon, action: 'log-sleep' },
     { label: 'Message Care Team', icon: MessageCircle, action: 'messages' },
   ];
 
@@ -138,12 +139,6 @@ export default function HeartHealthModulesOverview() {
 
   const handleQuickAction = (action: string) => {
     switch (action) {
-      case 'log-sleep':
-        window.dispatchEvent(new Event('open-sleep-log'));
-        break;
-      case 'sleep-tips':
-        window.dispatchEvent(new Event('open-sleep-tips'));
-        break;
       case 'messages':
         navigate('/patient/messages');
         break;
@@ -151,7 +146,7 @@ export default function HeartHealthModulesOverview() {
   };
 
   const { activeCount } = useReminders();
-  const { logs: sleepLogs } = useSleepLogs();
+  const { sleepLogs: sleepLogs } = useSleepLogs();
 
   const upcomingItems = useMemo(() => {
     const items: { type: string; title: string; date: string; icon: typeof CalendarCheck }[] = [];

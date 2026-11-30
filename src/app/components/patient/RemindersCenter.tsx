@@ -36,7 +36,7 @@ export default function RemindersCenter() {
     refreshAutomaticReminders,
   } = useReminders();
 
-  const { logs, stats } = useSleepLogs();
+  const { sleepLogs, stats } = useSleepLogs();
   // const moduleProgress = useAllModulesProgress();
   const [modulesData, setModulesData] = useState<any>(null);
   useEffect(() => {
@@ -45,8 +45,8 @@ export default function RemindersCenter() {
 
   // Refresh automatic reminders on mount and periodically
   useEffect(() => {
-    const lastLogDate = logs.length > 0 
-      ? logs.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0].date
+    const lastLogDate = sleepLogs.length > 0 
+      ? sleepLogs.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0].date
       : null;
 
     const incompleteModules = sleepModuleWeekOrder.length - (modulesData?.summary.completedCount ?? 0);
@@ -70,7 +70,7 @@ export default function RemindersCenter() {
       nextModuleUnlocked ?? false,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [logs.length, stats.currentStreak, modulesData?.summary.completedCount]);
+  }, [sleepLogs.length, stats.currentStreak, modulesData?.summary.completedCount]);
 
   const getIcon = (type: string) => {
     switch (type) {

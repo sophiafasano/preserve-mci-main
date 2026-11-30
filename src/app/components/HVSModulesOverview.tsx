@@ -124,7 +124,7 @@ export default function HVSHealthModulesOverview() {
   const [summary, setSummary] = useState<ModulesSummary>(emptySummary);
   const [expandedResourceIds, setExpandedResourceIds] = useState<Record<string, boolean>>({});
   const quickActions = [
-    { label: "Log Wellness", icon: Moon, action: 'log-sleep' },
+    //{ label: "Log Wellness", icon: Moon, action: 'log-sleep' },
 
     { label: 'Message Care Team', icon: MessageCircle, action: 'messages' },
   ];
@@ -149,7 +149,7 @@ export default function HVSHealthModulesOverview() {
   };
 
   const { activeCount } = useReminders();
-  const { logs: sleepLogs } = useSleepLogs();
+  const { sleepLogs: sleepLogs } = useSleepLogs();
 
   const upcomingItems = useMemo(() => {
     const items: { type: string; title: string; date: string; icon: typeof CalendarCheck }[] = [];

@@ -57,7 +57,7 @@ export default function TestDashboard() {
   const [sleepTrendMetric, setSleepTrendMetric] = useState<'duration' | 'efficiency' | 'wakeTime'>('duration');
   
   // Use localStorage-backed sleep logs
-  const { logs: sleepLogs, addSleepLog, stats: sleepStats, getChartData } = useSleepLogs();
+  const { sleepLogs: sleepLogs, addSleepLog, stats: sleepStats, getChartData } = useSleepLogs();
   
   // Use localStorage-backed module progress
   // const moduleProgressStats = useAllModulesProgress();

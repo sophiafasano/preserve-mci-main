@@ -22,7 +22,7 @@ import PatientLayout from './PatientLayout';
 
 export default function MyProgress() {
   const navigate = useNavigate();
-  const { logs: sleepLogs, stats: sleepStats, getChartData } = useSleepLogs();
+  const { sleepLogs: sleepLogs, stats: sleepStats, getChartData } = useSleepLogs();
   // const moduleProgressStats = useAllModulesProgress();
   const [timeRange, setTimeRange] = useState<7 | 14 | 30>(30);
 

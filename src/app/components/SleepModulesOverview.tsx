@@ -129,7 +129,7 @@ export default function SleepModulesOverview() {
   
 
   const { activeCount } = useReminders();
-  const { logs: sleepLogs } = useSleepLogs();
+  const { sleepLogs: sleepLogs } = useSleepLogs();
 
   const upcomingItems = useMemo(() => {
     const items: { type: string; title: string; date: string; icon: typeof CalendarCheck }[] = [];
