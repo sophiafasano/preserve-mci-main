@@ -1,8 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
-import SleepLogModal from './SleepLogModal';
-import DietLogModal from './DietLogModal';
+
 
 interface CogengageLogModalProps {
   isOpen: boolean;
@@ -228,24 +227,6 @@ export default function CogengageLogModal({
 
               <div>
                 <div className="flex gap-2 mb-5">
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveLog('sleep')}
-                    className="rounded-lg px-4 py-2 text-sm text-white"
-                    style={{ backgroundImage: gradient }}
-                  >
-                    Sleep Log
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setActiveLog('diet')}
-                    className="rounded-lg px-4 py-2 text-sm text-white"
-                    style={{ backgroundImage: gradient }}
-                  >
-                    Diet Log
-                  </button>
 
                 </div>
 
@@ -490,24 +471,26 @@ export default function CogengageLogModal({
 
           </div>
         </div>
+      )
 
-      ) : activeLog === 'sleep' ? (
+      // ) : activeLog === 'sleep' ? (
 
-        <SleepLogModal
-          isOpen={true}
-          onClose={onClose}
-          onSubmit={(data) => setActiveLog('sleep')}
-        />
+      //   <SleepLogModal
+      //     isOpen={true}
+      //     onClose={onClose}
+      //     onSubmit={(data) => setActiveLog('sleep')}
+      //   />
 
-      ) : activeLog === 'diet' ? (
+      // ) : activeLog === 'diet' ? (
 
-        <DietLogModal
-          isOpen={true}
-          onClose={onClose}
-          onSubmit={(data) => setActiveLog('diet')}
-        />
+      //   <DietLogModal
+      //     isOpen={true}
+      //     onClose={onClose}
+      //     onSubmit={(data) => setActiveLog('diet')}
+      //   />
 
-      ) : null}
+      // ) 
+      : null}
 
     </>
   );

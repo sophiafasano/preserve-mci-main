@@ -7,6 +7,8 @@
 export const STORAGE_KEYS = {
   MODULE_PROGRESS: 'mii_module_progress_v2',
   SLEEP_LOGS: 'mii_sleep_logs_v2',
+  DIET_LOGS: 'mii_diet_logs_v2',
+  COGENGAGE_LOGS: 'mii_cogengage_logs_v2',
   USER_PREFERENCES: 'mii_user_preferences_v2',
   OVERALL_PROGRESS: 'mii_overall_progress_v2',
   PATIENT_CONNECTION: 'mii_patient_connection_v2',

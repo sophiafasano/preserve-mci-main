@@ -16,9 +16,15 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../contexts/useAuth';
 import SleepLogModal from '../SleepLogModal';
+import DietLogModal from '../DietLogModal';
+import CogengageLogModal from '../CogengageLogModal';
 import { useSleepLogs } from '../../hooks/useSleepLogs';
+import { useDietLogs } from '../../hooks/useDietLogs';
+import { useCogengageLogs } from '../../hooks/useCogLogs';
 import { useReminders } from '../../hooks/useReminders';
 import { toast } from 'sonner';
+
+
 
 interface PatientSidebarShellProps {
   children: ReactNode;
@@ -35,10 +41,32 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
   const navigate = useNavigate();
   const location = useLocation();
   const { signout } = useAuth();
-  const [sleepLogOpen, setSleepLogOpen] = useState(false);
-  const { logs, addSleepLog } = useSleepLogs();
-  const [sleepTipsOpen, setSleepTipsOpen] = useState(false);
   const { activeCount } = useReminders();
+
+  const [sleepLogOpen, setSleepLogOpen] = useState(false);
+  const { sleepLogs, addSleepLog } = useSleepLogs();
+  const [sleepTipsOpen, setSleepTipsOpen] = useState(false);
+  
+
+  const [dietLogOpen, setDietLogOpen] = useState(false);
+  const { dietLogs, addDietLog } = useDietLogs();
+  const [dietTipsOpen, setDietTipsOpen] = useState(false);
+
+  const [ cogengageLogOpen, setCogengageLogOpen] = useState(false);
+  const { cogengageLogs, addCogengageLog } = useCogengageLogs();
+  const [ cogengageTipsOpen, setCogengageTipsOpen] = useState(false);
+
+
+  const today = new Date().toDateString();
+  const hasLoggedSleepToday = sleepLogs.some((log) => new Date(log.date).toDateString() === today);
+      
+
+  
+    
+
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const handleOpen = () => setIsOpen(true);
+  const handleClose = () => setIsOpen(false);
 
   useEffect(() => {
     const handler = () => setSleepTipsOpen(true);
@@ -49,16 +77,46 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
   useEffect(() => {
     const handleOpenSleepLog = () => {
       const today = new Date().toDateString();
-      const hasLoggedToday = logs.some((log) => new Date(log.date).toDateString() === today);
+      const hasLoggedToday = sleepLogs.some((log) => new Date(log.date).toDateString() === today);
       if (hasLoggedToday) {
-        toast.error("You've already logged your sleep for today");
+        setSleepLogOpen(true);
+        //toast.error("You've already logged your sleep for today");
       } else {
         setSleepLogOpen(true);
       }
     };
     window.addEventListener('open-sleep-log', handleOpenSleepLog);
     return () => window.removeEventListener('open-sleep-log', handleOpenSleepLog);
-  }, [logs]);
+  }, [sleepLogs]);
+
+  useEffect(() => {
+    const handleOpenDietLog = () => {
+      const today = new Date().toDateString();
+      const hasLoggedToday = dietLogs.some((log) => new Date(log.date).toDateString() === today);
+      if (hasLoggedToday) {
+        setDietLogOpen(true);
+        //toast.error("You've already logged your diet for today");
+      } else {
+        setDietLogOpen(true);
+      }
+    };
+    window.addEventListener('open-diet-log', handleOpenDietLog);
+    return () => window.removeEventListener('open-diet-log', handleOpenDietLog);
+  }, [dietLogs]);
+
+  useEffect(() => {
+    const handleOpenCogengageLog = () => {
+      const today = new Date().toDateString();
+      const hasLoggedToday = cogengageLogs.some((log) => new Date(log.date).toDateString() === today);
+      if (hasLoggedToday) {
+        toast.error("You've already logged your cognitive engagement for today");
+      } else {
+        setCogengageLogOpen(true);
+      }
+    };
+    window.addEventListener('open-cogengage-log', handleOpenCogengageLog);
+    return () => window.removeEventListener('open-diet-log', handleOpenCogengageLog);
+  }, [cogengageLogs]);
 
   const navigationItems: Array<{
     label: string;
@@ -69,21 +127,14 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
   }> = [
     { label: 'Dashboard', icon: LayoutDashboard, path: '/patient/testdashboard', action: null },
     { label: 'Weekly Modules', icon: BookOpen, path: '/modules', action: null },
-    { label: 'Wellness Logs', icon: NotebookPen, path: null, action: () => {
-      console.log(logs)
-      const today = new Date().toDateString();
-      const hasLoggedToday = logs.some((log) => new Date(log.date).toDateString() === today);
-      if (hasLoggedToday) {
-        toast.error("You've already logged your sleep for today");
-      } else {
-        setSleepLogOpen(true);
-      }
-    }},
+    { label: 'Wellness Logs', icon: NotebookPen, path: null, action: handleOpen},
     { label: 'Sleep Analysis', icon: BarChart2, path: '/patient/sleep-analytics', action: null },
     { label: 'My Progress', icon: TrendingUp, path: '/patient/progress', action: null },
     { label: 'Messages', icon: MessageCircle, path: '/patient/messages', action: null },
     { label: 'Reminders', icon: Bell, path: '/patient/reminders', action: null, badge: activeCount },
   ];
+
+  
 
   const handleSignOut = async () => {
     await signout();
@@ -102,6 +153,8 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
     paddingRight: '16px',
   });
 
+  
+
   return (
     <div className="flex min-h-screen" style={{ backgroundColor: '#F9FAFB' }}>
       <aside
@@ -112,8 +165,8 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
           {navigationItems.map((item) => {
             const Icon = item.icon;
             const isActive = item.action 
-              ? sleepLogOpen 
-              : !sleepLogOpen && location.pathname === item.path;
+              ? isOpen 
+              : !isOpen && location.pathname === item.path;
             return (
               <button
                 key={item.label}
@@ -163,6 +216,79 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
 
       <main className="flex-1 min-w-0">{children}</main>
 
+      {isOpen &&  (
+          
+           <div className="fixed inset-0 z-[9] flex items-center justify-center p-4 isolate" style={{isolation: 'isolate'}} >
+
+            <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
+
+              <div className="relative w-full max-w-3xl max-h-[95vh] overflow-y-auto rounded-2xl bg-white p-4 sm:p-6 md:p-8 shadow-2xl " style={{zIndex: 1,}} onClick={(e) => e.stopPropagation()} >
+                <h2
+                  className="items-center justify-center"
+                  style={{
+                    padding: '10px',
+                    color: '#7200CA',
+                    textAlign: 'center',
+                    fontSize: '28px'
+                  }}
+                 >
+                  <strong>Wellness Logs</strong>
+                </h2>
+              <div className='flex flex-row items-center gap-3 justify-center' style={{alignItems:'center'}}>
+                <button
+                className="rounded-lg px-4 py-2 cursor-pointer "
+                style={{
+                  backgroundColor: '#7200CA',
+                  color: 'white',
+                  fontSize: '24px',
+                  fontWeight: 600,
+                  marginTop: '3%'
+                }}
+                onClick={() => window.dispatchEvent(new Event('open-sleep-log'))}
+                >Sleep Log</button>
+
+                <button
+                className="rounded-lg px-4 py-2 cursor-pointer  "
+                style={{
+                  backgroundColor: '#7200CA',
+                  color: 'white',
+                  fontSize: '24px',
+                  fontWeight: 600,
+                  marginTop: '3%'
+                }}
+                onClick={() => window.dispatchEvent(new Event('open-diet-log'))}
+                >Diet Log</button>
+
+                <button
+                className="rounded-lg px-4 py-2 cursor-pointer  "
+                style={{
+                  backgroundColor: '#7200CA',
+                  color: 'white',
+                  fontSize: '24px',
+                  fontWeight: 600,
+                  marginTop: '3%'
+                }}
+                onClick={() => window.dispatchEvent(new Event('open-cogengage-log'))}
+                >Cognitive Engagement Log</button>
+              </div>
+
+                <button
+                className="rounded-lg px-4 py-2 cursor-pointer flex justify-end"
+                style={{
+                  backgroundColor: '#7200CA',
+                  color: 'white',
+                  fontSize: '14px',
+                  fontWeight: 600,
+                  marginTop: '3%'
+                }}
+                onClick={handleClose}
+                >Close</button>
+                   
+            </div>
+          </div>
+        )
+      }
+
       <SleepLogModal
           isOpen={sleepLogOpen}
           onClose={() => setSleepLogOpen(false)}
@@ -171,6 +297,29 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
             setSleepLogOpen(false);
           }}
         />
+
+      <DietLogModal
+          isOpen={dietLogOpen}
+          onClose={() => setDietLogOpen(false)}
+          onSubmit={async (data) => {
+            await addDietLog(data);
+            setDietLogOpen(false);
+          }}
+        />
+
+      <CogengageLogModal
+          isOpen={cogengageLogOpen}
+          onClose={() => setCogengageLogOpen(false)}
+          onSubmit={async (data) => {
+            await addCogengageLog(data);
+            setCogengageLogOpen(false);
+          }}
+        />
+        
+
+        
+
+        
 
       {/* Sleep Tips Modal */}
                   {sleepTipsOpen && (

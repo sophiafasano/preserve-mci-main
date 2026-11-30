@@ -3,8 +3,6 @@ import { useMemo, useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router';
-import SleepLogModal from './SleepLogModal'
-import CogengageLogModal from './CogengageLogModal'
 
 interface DietLogModalProps {
   isOpen: boolean;
@@ -49,6 +47,15 @@ function timeToMinutes(time?: string): number | null {
   const minutes = Number(parts[1]);
   if (!Number.isFinite(hours) || !Number.isFinite(minutes)) return null;
   return hours * 60 + minutes;
+}
+
+function toNumericValue(value: number | string | null): number {
+  if (value === null) return 0;
+  if (value === '3+') return 3;
+  if (value === '2+') return 2;
+  if (value === '4+') return 4;
+
+  return Number(value);
 }
 
 function toHours(bed?: string, wake?: string): number {
@@ -139,9 +146,7 @@ export default function DietLogModal({
 
   const [activeLog, setActiveLog] = useState<'sleep' | 'diet' | 'cogengage' |null>('diet');
 
-  //other Logs
-  const [sleepModalOpen, setSleepModalOpen] = useState(false);
-  const [cogengageModalOpen, setCogEngageModalOpen] = useState(false);
+
 
 
   // Step 1 — Sleep Diary
@@ -294,27 +299,29 @@ export default function DietLogModal({
 
   const handleSubmit = () => {
     onSubmit({
-      people: people!,
-      date: new Date().toISOString(),
-      leafyGreens: leafyGreens!,
-      vegetables: vegetables!,
-      berries: berries!,
-      nuts: nuts!,
-      wholeGrains: wholeGrains!,
-      seafood: seafood!,
-      beans: beans!,
-      chickenOrTurkey: chickenOrTurkey!,
-      cheese: cheese!,
-      processedMeat: processedMeat!,
-      friedFood: friedFood!,
-      sweets: sweets!,
-      wine: wine!,
-      wakeUp: wakeUp!,
-      firstMealTime: firstMealTime!,
-      lastSnack: lastSnack!,
-      bedTime: bedTime!,
-      consumeCal: consumeCal!,
-    });
+    people: people!,
+    date: new Date().toISOString(),
+
+    leafyGreens: toNumericValue(leafyGreens),
+    vegetables: toNumericValue(vegetables),
+    berries: toNumericValue(berries),
+    nuts: toNumericValue(nuts),
+    wholeGrains: toNumericValue(wholeGrains),
+    seafood: toNumericValue(seafood),
+    beans: toNumericValue(beans),
+    chickenOrTurkey: toNumericValue(chickenOrTurkey),
+    cheese: toNumericValue(cheese),
+    processedMeat: toNumericValue(processedMeat),
+    friedFood: toNumericValue(friedFood),
+    sweets: toNumericValue(sweets),
+    wine: toNumericValue(wine),
+
+    wakeUp: wakeUp!,
+    firstMealTime: firstMealTime!,
+    lastSnack: lastSnack!,
+    bedTime: bedTime!,
+    consumeCal: consumeCal!,
+  });
 
     toast.success('Diet log saved', {
       position: 'bottom-center',
@@ -349,40 +356,7 @@ export default function DietLogModal({
         {/* Header */}
         <div className="mb-5 flex items-center justify-between">
           <div>
-            <button
-            type="button"
-            onClick={() => setActiveLog('sleep')}
-            className="transition-all duration-200 hover:brightness-95 hover:-translate-y-px active:translate-y-0"
-            style={{
-                  color: token.white,
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  padding: '9px 16px',
-                  border: 'none',
-                  backgroundImage: homepageButtonGradient,
-                  marginBottom: '20px',
-                  marginRight: '5px' 
-                }}>
-                  Sleep Log
-            </button>
-            <button
-            type="button"
-            onClick={() => setActiveLog('cogengage')}
-            className="transition-all duration-200 hover:brightness-95 hover:-translate-y-px active:translate-y-0"
-            style={{
-                  color: token.white,
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  padding: '9px 16px',
-                  border: 'none',
-                  backgroundImage: homepageButtonGradient,
-                  marginBottom: '20px', 
-                  marginRight: '5px'
-                }}>
-                  Cognitive Engagement Log
-            </button>
+            
             <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#1A1A2E' }}>
               Daily Diet Log
             </h2>
@@ -827,20 +801,21 @@ export default function DietLogModal({
           </>
         )}
         </div>
-</div>
-    ) : activeLog === 'sleep' ? (
-          <SleepLogModal
-            isOpen={true}
-            onClose={onClose}
-            onSubmit={(data) => setActiveLog('sleep')}
-          />
-      ) : activeLog === 'cogengage' ? (
-          <CogengageLogModal
-            isOpen={true}
-            onClose={onClose}
-            onSubmit={(data) => setActiveLog('cogengage')}
-          />
-        ) : null }
+</div>)
+    // ) : activeLog === 'sleep' ? (
+    //       <SleepLogModal
+    //         isOpen={true}
+    //         onClose={onClose}
+    //         onSubmit={(data) => setActiveLog('sleep')}
+    //       />
+    //   ) : activeLog === 'cogengage' ? (
+    //       <CogengageLogModal
+    //         isOpen={true}
+    //         onClose={onClose}
+    //         onSubmit={(data) => setActiveLog('cogengage')}
+    //       />
+    //     ) 
+          : null }
           </>
       )
     }

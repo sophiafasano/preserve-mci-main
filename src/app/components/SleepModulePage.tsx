@@ -76,7 +76,7 @@ export default function SleepModulePage() {
 
   const countdownTimerRef = useRef<number | null>(null);
   const placeholderTimerRef = useRef<number | null>(null);
- const playerRef = useRef<HTMLVideoElement | null>(null);
+  const playerRef = useRef<HTMLVideoElement | null>(null);
   const youtubePlayerRef = useRef<HTMLIFrameElement | null>(null);
   const ytPlayerRef = useRef<any>(null);
   const fullscreenContainerRef = useRef<HTMLDivElement | null>(null);
@@ -85,6 +85,8 @@ export default function SleepModulePage() {
   const placeholderEndedRef = useRef(false);
   const mockElapsedMsRef = useRef(0);
   const [nextModuleData, setNextModuleData] = useState<any>(null);
+
+  const [people, setPeople] = useState<'All' | 'Some' | 'None' | ''>('');
 
 
   
@@ -354,12 +356,16 @@ export default function SleepModulePage() {
     const lastIndex = module.queue.length - 1;
     const isLast = activeQueueIndex >= lastIndex;
 
+    
+
     if (isLast) {
+      setPostVideoQuestion(true);
       setShowCompletionModal(true);
       return;
     }
-
-    startCountdownForNext(activeQueueIndex + 1);
+    setPeople('');
+    setPostVideoQuestion(true);
+    //startCountdownForNext(activeQueueIndex + 1);
   }
 
   function queueStatus(index: number): 'Playing' | 'Up next' | 'Completed' | 'Locked' {
@@ -367,6 +373,7 @@ export default function SleepModulePage() {
 
     const item = module.queue[index];
     if (item.progress.watched) return 'Completed';
+    
     if (index === activeQueueIndex && !selectedResource) return 'Playing';
 
     // Find the first unwatched video
@@ -404,6 +411,71 @@ export default function SleepModulePage() {
       playPlaceholder();
     }
   }, [activeQueueIndex, module, selectedResource]);
+
+  //After video question
+  const [postVideoQuestion, setPostVideoQuestion] = useState<boolean>(false);
+
+  
+
+  interface VideoWatchLog {
+    userId: string;
+    videoId: string;
+    watchedWithSomeone: 'All' | 'Some' | 'None';
+    watchedAt: Date;
+  }
+
+  const currentUserId = user?.id;
+  const currentVideo = currentSelection;
+
+
+
+  async function logVideoWatch(
+    userId: string,
+    videoId: string,
+    people: 'All' | 'Some' | 'None'
+  ) {
+
+    const {data, error} = await supabase
+      .from('video_watch_logs')
+      .insert({
+        user_id: userId,
+        video_id: videoId,
+        watched_with_someone: people,
+        watched_at: new Date().toISOString()
+      });
+    
+      if (error) {
+        console.error("Error saving video watch:", error);
+        return;
+      }
+  }
+
+  async function handleCloseQuestion() {
+    if (!people) {
+      alert('Please select All, Some, or None.');
+      return;
+    }
+
+    if (!currentUserId || !currentQueueVideo) {
+      console.error("Missing user or video ID");
+      return;
+    }
+
+    await logVideoWatch(
+      currentUserId,
+      currentQueueVideo.id,
+      people
+    );
+
+    setPostVideoQuestion(false);
+
+
+
+    startCountdownForNext(activeQueueIndex + 1);
+}
+
+  
+
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const handleOpen = () => setIsOpen(true);
@@ -938,6 +1010,7 @@ export default function SleepModulePage() {
                         }}
                         onEnded={() => {
                           setIsRealPlaying(false);
+                          
 
                           if (currentSelection.kind === 'queue') {
                             void handleQueueVideoEnded();
@@ -1366,6 +1439,44 @@ export default function SleepModulePage() {
                         {resource.contents}
                       </div>
               ))}
+            </div>
+          </div>
+        )
+      }
+
+      {postVideoQuestion && (
+           <div className="fixed inset-0 z-[9999999] flex items-center justify-center p-4 isolate" style={{isolation: 'isolate'}} >
+
+            <div className="absolute inset-0 bg-black/50" />
+
+              <div className="relative w-full max-w-3xl max-h-[95vh] overflow-y-auto rounded-2xl bg-white p-4 sm:p-6 md:p-8 shadow-2xl " style={{zIndex: 1,}} onClick={(e) => e.stopPropagation()} >
+
+                   <div>
+                  <label className="mb-2 block text-sm" style={{ color: '{#6c00c5}', fontSize: '24px' }}>
+                    Did your care partner watch this session with you?
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {['All', 'Some', 'None'].map((opt) => (
+                      <button
+                        onClick={() => setPeople(opt as 'All' | 'Some' | 'None')}
+                        className="rounded-full px-3 py-1.5 text-sm transition-all duration-200 hover:-translate-y-px"
+                        style={{
+                          fontSize: '18px',
+                          backgroundColor: people === opt ? '#8a0ddd' : '#FFFFFF',
+                          color: people === opt ? '#FFFFFF' : '#000000',
+                          border: people === opt ? 'none' : '0.5px solid #e2a4ff',}}>{opt}</button>
+                    ))}
+                  </div>
+                  <button
+                    type='button'
+                    onClick={handleCloseQuestion}
+                    className="mt-4 rounded-lg bg-purple-600 px-4 py-2 text-white"
+                  >
+                    Close
+                  </button>
+                  
+                </div>
+                
             </div>
           </div>
         )

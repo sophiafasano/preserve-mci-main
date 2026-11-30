@@ -379,7 +379,7 @@ export function useSleepLogs() {
   const exportLogs = useCallback(() => JSON.stringify(storage.logs, null, 2), [storage.logs]);
 
   return {
-    logs: storage.logs,
+    sleepLogs: storage.logs,
     stats,
     addSleepLog,
     updateSleepLog,

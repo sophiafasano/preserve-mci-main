@@ -152,11 +152,6 @@ export default function SleepLogModal({
   const [activeLog, setActiveLog] = useState<'sleep' | 'diet' | 'cogengage'|null >('sleep');
 
 
-  //otherLogs
-  const [dietModalOpen, setDietModalOpen] = useState(false);
-  const [cogengageModalOpen, setCogengageModalOpen] = useState(false);
-
-
   // Step 1 — Sleep Diary
   const [people, setPeople] = useState('');
   const [napMinutes, setNapMinutes] = useState('');
@@ -426,40 +421,7 @@ useEffect(() => {
         {/* Header */}
         <div className="mb-5 flex items-center justify-between">
           <div>
-            <button
-            type="button"
-            onClick={() => setActiveLog('diet')}
-            className="transition-all duration-200 hover:brightness-95 hover:-translate-y-px active:translate-y-0"
-            style={{
-                  color: token.white,
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  padding: '9px 16px',
-                  border: 'none',
-                  backgroundImage: homepageButtonGradient,
-                  marginBottom: '20px',
-                  marginRight: '5px' 
-                }}>
-                  Diet Log
-            </button>
-            <button
-            type="button"
-            onClick={() => setActiveLog('cogengage')}
-            className="transition-all duration-200 hover:brightness-95 hover:-translate-y-px active:translate-y-0"
-            style={{
-                  color: token.white,
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  padding: '9px 16px',
-                  border: 'none',
-                  backgroundImage: homepageButtonGradient,
-                  marginBottom: '20px', 
-                  marginRight: '5px'
-                }}>
-                  Cognitive Engagement Log
-            </button>
+            
             <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#1A1A2E' }}>
               Daily Sleep Log
             </h2>
@@ -797,19 +759,20 @@ useEffect(() => {
         </div>
       </div>
     ) 
-    : activeLog === 'diet' ? (
-      <DietLogModal
-        isOpen={true}
-        onClose={onClose}
-        onSubmit={(data) => setActiveLog('diet')}
-      />
-    ) : activeLog === 'cogengage' ? (
-      <CogengageLogModal
-        isOpen={true}
-        onClose={onClose}
-        onSubmit={(data) => setActiveLog('cogengage')}
-      />
-    ) : null }
+    // : activeLog === 'diet' ? (
+    //   <DietLogModal
+    //     isOpen={true}
+    //     onClose={onClose}
+    //     onSubmit={(data) => setActiveLog('diet')}
+    //   />
+    // ) : activeLog === 'cogengage' ? (
+    //   <CogengageLogModal
+    //     isOpen={true}
+    //     onClose={onClose}
+    //     onSubmit={(data) => setActiveLog('cogengage')}
+    //   />
+    // ) 
+    : null }
       </>
   )
 }
