@@ -52,7 +52,7 @@ export interface SleepLogData {
   //TRE Questions
   tre_timeFirstMeal?: string;
   tre_timeLastMeal?: string;
-  tre_consumeCals?: boolean;
+  tre_consumeCal?: boolean;
 }
 
 function timeToMinutes(time?: string): number | null {
@@ -189,7 +189,7 @@ export default function SleepLogModal({
   // Step 5 - TRE Questions
   const [timeFirstMeal, setTimeFirstMeal] = useState('');
   const [timeLastMeal, setTimeLastMeal] = useState('');
-  const [consumeCals, setConsumeCals] = useState<boolean | null>(null);;
+  const [consumeCal, setConsumeCal] = useState<boolean | null>(null);;
 
 
   useEffect(() => {
@@ -230,7 +230,7 @@ export default function SleepLogModal({
 
     setTimeFirstMeal(data.timeFirstMeal ?? '');
     setTimeLastMeal(data.timeLastMeal ?? '');
-    setConsumeCals(data.consumeCals ?? '');
+    setConsumeCal(data.consumeCal ?? '');
   }
 }, []);
 
@@ -266,7 +266,7 @@ useEffect(() => {
       trIntensity,
       timeFirstMeal,
       timeLastMeal,
-      consumeCals,
+      consumeCal,
     })
   );
 }, [
@@ -277,7 +277,7 @@ useEffect(() => {
   scAvoidedNapping, shCaffeine, shExercise, shNicotine,
   shAlcohol, shHeavyMeals, shPleasantActivity,
   trSituation, trThoughts, trEmotion, trIntensity,
-  timeFirstMeal, timeLastMeal, consumeCals,
+  timeFirstMeal, timeLastMeal, consumeCal,
 ]);
 
   const hoursSlept = useMemo(() => toHours(bedtime, waketime), [bedtime, waketime]);
@@ -297,7 +297,7 @@ useEffect(() => {
     setShCaffeine(null); setShExercise(null); setShNicotine(null);
     setShAlcohol(null); setShHeavyMeals(null); setShPleasantActivity(null);
     setTrSituation(''); setTrThoughts(''); setTrEmotion(''); setTrIntensity(null);
-    setTimeFirstMeal(''); setTimeLastMeal(''); setConsumeCals(null);
+    setTimeFirstMeal(''); setTimeLastMeal(''); setConsumeCal(null);
   };
 
   const handleNext = () => {
@@ -390,7 +390,7 @@ useEffect(() => {
       tr_emotion_intensity: trIntensity,
       tre_timeFirstMeal: timeFirstMeal,
       tre_timeLastMeal: timeLastMeal,
-      tre_consumeCals: consumeCals || undefined,
+      tre_consumeCal: consumeCal || undefined,
     });
 
     toast.success('Sleep log saved', {
@@ -714,7 +714,7 @@ useEffect(() => {
 
 
                 <Question label="Did you consume any calories (including milk/sugar in coffee, bites of food, or snacks) during your fasting window (8-12 hours of your awake hours) today?">
-                  <YesNoButtons value={consumeCals} onChange={setConsumeCals} />
+                  <YesNoButtons value={consumeCal} onChange={setConsumeCal} />
                 </Question>
                 
 

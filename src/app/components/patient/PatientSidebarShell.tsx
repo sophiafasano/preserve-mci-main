@@ -23,6 +23,7 @@ import { useDietLogs } from '../../hooks/useDietLogs';
 import { useCogengageLogs } from '../../hooks/useCogLogs';
 import { useReminders } from '../../hooks/useReminders';
 import { toast } from 'sonner';
+import Dummy from '../DummyDashboard';
 
 
 
@@ -79,8 +80,8 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
       const today = new Date().toDateString();
       const hasLoggedToday = sleepLogs.some((log) => new Date(log.date).toDateString() === today);
       if (hasLoggedToday) {
-        setSleepLogOpen(true);
-        //toast.error("You've already logged your sleep for today");
+        //setSleepLogOpen(true);
+        toast.error("You've already logged your sleep for today");
       } else {
         setSleepLogOpen(true);
       }
@@ -94,8 +95,8 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
       const today = new Date().toDateString();
       const hasLoggedToday = dietLogs.some((log) => new Date(log.date).toDateString() === today);
       if (hasLoggedToday) {
-        setDietLogOpen(true);
-        //toast.error("You've already logged your diet for today");
+        //setDietLogOpen(true);
+        toast.error("You've already logged your diet for today");
       } else {
         setDietLogOpen(true);
       }
@@ -109,13 +110,14 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
       const today = new Date().toDateString();
       const hasLoggedToday = cogengageLogs.some((log) => new Date(log.date).toDateString() === today);
       if (hasLoggedToday) {
+        //setCogengageLogOpen(true);
         toast.error("You've already logged your cognitive engagement for today");
       } else {
         setCogengageLogOpen(true);
       }
     };
     window.addEventListener('open-cogengage-log', handleOpenCogengageLog);
-    return () => window.removeEventListener('open-diet-log', handleOpenCogengageLog);
+    return () => window.removeEventListener('open-cogengage-log', handleOpenCogengageLog);
   }, [cogengageLogs]);
 
   const navigationItems: Array<{
@@ -127,6 +129,7 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
   }> = [
     { label: 'Dashboard', icon: LayoutDashboard, path: '/patient/testdashboard', action: null },
     { label: 'Weekly Modules', icon: BookOpen, path: '/modules', action: null },
+    { label: 'Dummy Weekly Modules', icon: BookOpen, path: '/dummymodules', action: null },
     { label: 'Wellness Logs', icon: NotebookPen, path: null, action: handleOpen},
     { label: 'Sleep Analysis', icon: BarChart2, path: '/patient/sleep-analytics', action: null },
     { label: 'My Progress', icon: TrendingUp, path: '/patient/progress', action: null },

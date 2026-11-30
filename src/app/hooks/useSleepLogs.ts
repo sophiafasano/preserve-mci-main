@@ -38,6 +38,9 @@ export interface SleepLogData {
   tr_automatic_thoughts?: string;
   tr_emotion?: string;
   tr_emotion_intensity?: number | null;
+  tre_timeFirstMeal?: string | null,
+  tre_timeLastMeal?: string | null,
+  tre_consumeCal?: boolean | null,
 }
 
 export interface SleepLogsStorage {
@@ -117,6 +120,16 @@ function toThoughtRecordRow(log: SleepLogData, userId: string) {
   };
 }
 
+function toTRERow(log: SleepLogData, userId: string) {
+  return {
+    user_id: userId,
+    sleep_log_local_id: log.id,
+    tre_timeFirstMeal: log.tre_timeFirstMeal ?? null,
+    tre_timeLastMeal: log.tre_timeLastMeal ?? null,
+    tre_consumeCal: log.tre_consumeCal ?? null,
+  }
+}
+
 async function syncAddToSupabase(log: SleepLogData) {
   try {
     const { data: { user } } = await supabase.auth.getUser();
@@ -139,6 +152,9 @@ async function syncAddToSupabase(log: SleepLogData) {
       supabase
         .from('thought_records')
         .upsert(toThoughtRecordRow(log, user.id), { onConflict: 'user_id,sleep_log_local_id' }),
+      supabase
+        .from('tre')
+        .upsert(toTRERow(log, user.id), { onConflict: 'user_id,sleep_log_local_id' })
     ]);
   } catch (e) {
     console.warn('sleep_logs sync failed:', e);
@@ -187,6 +203,12 @@ const THOUGHT_RECORD_FIELD_MAP: Partial<Record<keyof SleepLogData, string>> = {
   tr_emotion_intensity: 'emotion_intensity',
 };
 
+const TRE_FIELD_MAP: Partial<Record<keyof SleepLogData, string>> = {
+  tre_timeFirstMeal: 'tre_timeFirstMeal',
+  tre_timeLastMeal: 'tre_timeLastMeal',
+  tre_consumeCal: 'tre_consumeCal',
+}
+
 function buildPatch(
   updates: Partial<SleepLogData>,
   fieldMap: Partial<Record<keyof SleepLogData, string>>,
@@ -209,6 +231,7 @@ async function syncUpdateToSupabase(id: string, updates: Partial<SleepLogData>) 
     const stimulusControlPatch = buildPatch(updates, STIMULUS_CONTROL_FIELD_MAP);
     const sleepHygienePatch = buildPatch(updates, SLEEP_HYGIENE_FIELD_MAP);
     const thoughtRecordPatch = buildPatch(updates, THOUGHT_RECORD_FIELD_MAP);
+    const trePatch = buildPatch(updates, TRE_FIELD_MAP);
 
     if (Object.keys(sleepLogPatch).length) {
       await supabase.from('sleep_logs').update(sleepLogPatch).eq('local_id', id).eq('user_id', user.id);
@@ -231,6 +254,13 @@ async function syncUpdateToSupabase(id: string, updates: Partial<SleepLogData>) 
       await supabase
         .from('thought_records')
         .update(thoughtRecordPatch)
+        .eq('sleep_log_local_id', id)
+        .eq('user_id', user.id);
+    }
+    if (Object.keys(trePatch).length) {
+      await supabase
+        .from('tre')
+        .update(trePatch)
         .eq('sleep_log_local_id', id)
         .eq('user_id', user.id);
     }

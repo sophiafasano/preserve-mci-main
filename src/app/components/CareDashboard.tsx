@@ -470,7 +470,7 @@ export default function TestDashboard() {
                   backgroundImage: homepageButtonGradient,
                 }}
               >
-                Log Wellness
+                Log Sleep
               </button>
             </div>
           </div>
@@ -534,9 +534,10 @@ export default function TestDashboard() {
                     fontSize: '14px',
                     fontWeight: 500,
                   }}
-                  onClick={() => navigate(`caregiver/modules/${currentWeekKey.replace('week', 'week-')}`)}
+                  onClick={() => navigate(`/modules`)}
+                  // onClick={() => navigate(`/patient/modules/${currentWeekKey.replace('week', 'week-')}`)}
                 >
-                  Continue Module
+                  Continue Learning
                   <ChevronRight size={16} strokeWidth={1.5} color="#6B7280" className="ml-2" />
                 </Button>
               </div>

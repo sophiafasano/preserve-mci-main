@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
-
+import type { CogengageLogData} from '../hooks/useCogLogs'
 
 interface CogengageLogModalProps {
   isOpen: boolean;
@@ -10,38 +10,39 @@ interface CogengageLogModalProps {
   existingLogs?: { date: string }[];
 }
 
-export interface CogengageLogData {
-  brainActivities: {
-    brainTrainingProgram: {
-      selected: boolean;
-      duration: number;
-      withWho: string;
-    };
-    puzzlesAndBrainGames: {
-      selected: boolean;
-      duration: number;
-      withWho: string;
-    };
-    newLearnedSkill: {
-      selected: boolean;
-      duration: number;
-      withWho: string;
-    };
-    socialActivity: {
-      selected: boolean;
-      duration: number;
-      withWho: string;
-    };
-    mindBodyActivity: {
-      selected: boolean;
-      duration: number;
-      withWho: string;
-    };
-  };
+// export interface CogengageLogData {
+//   brainActivities: {
+//     brainTrainingProgram: {
+//       selected: boolean;
+//       duration: number;
+//       withWho: string;
+//     };
+//     puzzlesAndBrainGames: {
+//       selected: boolean;
+//       duration: number;
+//       withWho: string;
+//     };
+//     newLearnedSkill: {
+//       selected: boolean;
+//       duration: number;
+//       withWho: string;
+//     };
+//     socialActivity: {
+//       selected: boolean;
+//       duration: number;
+//       withWho: string;
+//     };
+//     mindBodyActivity: {
+//       selected: boolean;
+//       duration: number;
+//       withWho: string;
+//     };
+//   };
 
-  people: string;
-  date: string;
-}
+//   people: string;
+//   date: string;
+// }
+
 
 const STEPS = ['Brain Activities'];
 
@@ -65,7 +66,7 @@ const BRAIN_ACTIVITIES = [
 
 type BrainActivityKey = typeof BRAIN_ACTIVITIES[number]['key'];
 
-const initialBrainActivities = {
+const initialBrainActivities: CogengageLogData['brainActivities'] = {
   brainTrainingProgram: {
     selected: false,
     duration: 0,
@@ -167,7 +168,7 @@ export default function CogengageLogModal({
   const handleSubmit = () => {
 
     const hasSelection = Object.values(brainActivities).some(
-      (value) => value.selected === true
+      (activity) => activity.selected === true
     );
 
     if (!hasSelection || !people) {

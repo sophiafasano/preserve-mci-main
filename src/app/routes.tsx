@@ -54,6 +54,7 @@ import CaregiverProgressiveMuscleRelaxation from "./components/caregiver/Caregiv
 //testing
 import TestDashboard from "./components/CareDashboard"
 import TestModulesOverview from "./components/TestModulesOverview"
+import Dummy from "./components/DummyDashboard"
 
 
 /**
@@ -254,6 +255,14 @@ export const router = createBrowserRouter([
             <TestModulesOverview />
           </ProtectedRoute>
         ),
+      },
+      {
+        path: "dummymodules",
+        element: (
+          <ProtectedRoute allowedRoles={['patient']}>
+            <Dummy />
+          </ProtectedRoute>
+        )
       },
       {
         path: "caregiver/settings",

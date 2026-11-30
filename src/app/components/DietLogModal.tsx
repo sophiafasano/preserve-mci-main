@@ -183,7 +183,7 @@ export default function DietLogModal({
     if (saved) {
       const data = JSON.parse(saved);
 
-      setPeople(data.people ?? null);
+      setPeople(data.people ?? '');
   
       setLeafyGreens(data.leafyGreens ?? null);
       setVegetables(data.vegetables ?? null);
@@ -204,7 +204,7 @@ export default function DietLogModal({
       setFirstMealTime(data.firstMealTime ?? '');
       setLastSnack(data.lastSnack ?? '');
       setBedTime(data.bedTime ?? '');
-      setConsumeCal(data.consumeCal ?? '');
+      setConsumeCal(data.consumeCal ?? null);
     }
   }, []);
   
