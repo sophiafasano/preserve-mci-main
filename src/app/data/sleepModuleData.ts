@@ -1,6 +1,8 @@
 import Week_2_recap_E from '../components/videos/Week_2_recap_E.mov'
 import Week_3_Recap from '../components/videos/Week_3_Recap.mov'
 
+import MINDDiet3 from '../components/images/MINDDiet3'
+
 import Testing from '../../../public/assets/Testing.odt'
 
 const CBTi_Week_1_Video_1_P = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/CBTi_Week_1_Video_1_P.mov'
@@ -43,6 +45,8 @@ export interface SleepWeekModuleData {
   queue: SleepModuleQueueVideo[];
   resources: SleepModuleResource[];
 }
+
+
 
 export const sleepModuleData: Record<SleepModuleWeekKey, SleepWeekModuleData> = {
   week1: {
@@ -109,7 +113,28 @@ export const sleepModuleData: Record<SleepModuleWeekKey, SleepWeekModuleData> = 
       },
     ],
     resources: [
-      
+      // {
+      //   id: 'sleep_hygiene',
+      //   title: 'Sleep Hygiene',
+      //   // videoUrl: Stimulus_Control_E,
+      //   //videoUrl: 'https://www.youtube.com/embed/-8n_SPzN5Y4?enablejsapi=1&rel=0',
+      //   fileName: 'MINDDIET3',
+      //   icon: 'BedDouble',
+      // },
+      // {
+      //   id: 'r_relaxation',
+      //   title: 'Autogenic Relaxation',
+      //   videoUrl: 'https://www.youtube.com/embed/H62t26iYF9o?si=zchGwlBqCObJ7GcT&enablejsapi=1&rel=0',
+      //   fileName: 'Autogenic Relaxation',
+      //   icon: 'Wind',
+      // },
+      // {
+      //   id: 'r_progressive',
+      //   title: 'Progressive Muscle Relaxation',
+      //   videoUrl: 'https://www.youtube.com/embed/Pgay-cVYLjI?si=ZwEKbjV2Cc-aMdAD&enablejsapi=1&rel=0',
+      //   fileName: 'Progressive Muscle Relaxation',
+      //   icon: 'Wind',
+      // },
     ],
   },
  
@@ -171,29 +196,29 @@ export const sleepModuleData: Record<SleepModuleWeekKey, SleepWeekModuleData> = 
       },
     ],
     resources: [
-      {
-        id: 'r_stimulus',
-        title: 'Stimulus Control',
-        // videoUrl: Stimulus_Control_E,
-        videoUrl: 'https://www.youtube.com/embed/-8n_SPzN5Y4?enablejsapi=1&rel=0',
-        fileName: 'Stimulus_Control_E',
-        icon: 'BedDouble',
-      },
-      {
-        id: 'r_hygiene',
-        title: 'Sleep Hygiene',
-        // videoUrl: Sleep_Hygiene_E,
-        videoUrl: 'https://www.youtube.com/embed/J8hRZ9zqvVU?enablejsapi=1&rel=0',
-        fileName: 'Sleep_Hygiene_E',
-        icon: 'Moon',
-      },
-      {
-        id: 'r_progressive',
-        title: 'Progressive Muscle Relaxation',
-        videoUrl: 'https://www.youtube.com/embed/Pgay-cVYLjI?si=ZwEKbjV2Cc-aMdAD&enablejsapi=1&rel=0',
-        fileName: 'Progressive Muscle Relaxation',
-        icon: 'Wind',
-      },
+      // {
+      //   id: 'r_stimulus',
+      //   title: 'Stimulus Control',
+      //   // videoUrl: Stimulus_Control_E,
+      //   videoUrl: 'https://www.youtube.com/embed/-8n_SPzN5Y4?enablejsapi=1&rel=0',
+      //   fileName: 'Stimulus_Control_E',
+      //   icon: 'BedDouble',
+      // },
+      // {
+      //   id: 'r_hygiene',
+      //   title: 'Sleep Hygiene',
+      //   // videoUrl: Sleep_Hygiene_E,
+      //   videoUrl: 'https://www.youtube.com/embed/J8hRZ9zqvVU?enablejsapi=1&rel=0',
+      //   fileName: 'Sleep_Hygiene_E',
+      //   icon: 'Moon',
+      // },
+      // {
+      //   id: 'r_progressive',
+      //   title: 'Progressive Muscle Relaxation',
+      //   videoUrl: 'https://www.youtube.com/embed/Pgay-cVYLjI?si=ZwEKbjV2Cc-aMdAD&enablejsapi=1&rel=0',
+      //   fileName: 'Progressive Muscle Relaxation',
+      //   icon: 'Wind',
+      // },
     ],
   },
  
@@ -243,36 +268,36 @@ export const sleepModuleData: Record<SleepModuleWeekKey, SleepWeekModuleData> = 
       },
     ],
     resources: [
-      {
-        id: 'r_stimulus',
-        title: 'Stimulus Control',
-        // videoUrl: Stimulus_Control_E,
-        videoUrl: 'https://www.youtube.com/embed/-8n_SPzN5Y4?enablejsapi=1&rel=0',
-        fileName: 'Stimulus_Control_E',
-        icon: 'BedDouble',
-      },
-      {
-        id: 'r_hygiene',
-        title: 'Sleep Hygiene',
-        // videoUrl: Sleep_Hygiene_E,
-        videoUrl: 'https://www.youtube.com/embed/J8hRZ9zqvVU?enablejsapi=1&rel=0',
-        fileName: 'Sleep_Hygiene_E',
-        icon: 'Moon',
-      },
-      {
-        id: 'r_relaxation',
-        title: 'Autogenic Relaxation',
-        videoUrl: 'https://www.youtube.com/embed/H62t26iYF9o?si=zchGwlBqCObJ7GcT&enablejsapi=1&rel=0',
-        fileName: 'Autogenic Relaxation',
-        icon: 'Wind',
-      },
-      {
-        id: 'r_progressive',
-        title: 'Progressive Muscle Relaxation',
-        videoUrl: 'https://www.youtube.com/embed/Pgay-cVYLjI?si=ZwEKbjV2Cc-aMdAD&enablejsapi=1&rel=0',
-        fileName: 'Progressive Muscle Relaxation',
-        icon: 'Wind',
-      },
+      // {
+      //   id: 'r_stimulus',
+      //   title: 'Stimulus Control',
+      //   // videoUrl: Stimulus_Control_E,
+      //   videoUrl: 'https://www.youtube.com/embed/-8n_SPzN5Y4?enablejsapi=1&rel=0',
+      //   fileName: 'Stimulus_Control_E',
+      //   icon: 'BedDouble',
+      // },
+      // {
+      //   id: 'r_hygiene',
+      //   title: 'Sleep Hygiene',
+      //   // videoUrl: Sleep_Hygiene_E,
+      //   videoUrl: 'https://www.youtube.com/embed/J8hRZ9zqvVU?enablejsapi=1&rel=0',
+      //   fileName: 'Sleep_Hygiene_E',
+      //   icon: 'Moon',
+      // },
+      // {
+      //   id: 'r_relaxation',
+      //   title: 'Autogenic Relaxation',
+      //   videoUrl: 'https://www.youtube.com/embed/H62t26iYF9o?si=zchGwlBqCObJ7GcT&enablejsapi=1&rel=0',
+      //   fileName: 'Autogenic Relaxation',
+      //   icon: 'Wind',
+      // },
+      // {
+      //   id: 'r_progressive',
+      //   title: 'Progressive Muscle Relaxation',
+      //   videoUrl: 'https://www.youtube.com/embed/Pgay-cVYLjI?si=ZwEKbjV2Cc-aMdAD&enablejsapi=1&rel=0',
+      //   fileName: 'Progressive Muscle Relaxation',
+      //   icon: 'Wind',
+      // },
     ],
   },
  
@@ -315,28 +340,28 @@ export const sleepModuleData: Record<SleepModuleWeekKey, SleepWeekModuleData> = 
       },
     ],
     resources: [
-      {
-        id: 'r_stimulus',
-        title: 'Stimulus Control',
-        // videoUrl: Stimulus_Control_E,
-        videoUrl: 'https://www.youtube.com/embed/-8n_SPzN5Y4?enablejsapi=1&rel=0',
-        fileName: 'Stimulus_Control_E',
-        icon: 'BedDouble',
-      },
-      {
-        id: 'r_relaxation',
-        title: 'Autogenic Relaxation',
-        videoUrl: 'https://www.youtube.com/embed/H62t26iYF9o?si=zchGwlBqCObJ7GcT&enablejsapi=1&rel=0',
-        fileName: 'Autogenic Relaxation',
-        icon: 'Wind',
-      },
-      {
-        id: 'r_progressive',
-        title: 'Progressive Muscle Relaxation',
-        videoUrl: 'https://www.youtube.com/embed/Pgay-cVYLjI?si=ZwEKbjV2Cc-aMdAD&enablejsapi=1&rel=0',
-        fileName: 'Progressive Muscle Relaxation',
-        icon: 'Wind',
-      },
+      // {
+      //   id: 'r_stimulus',
+      //   title: 'Stimulus Control',
+      //   // videoUrl: Stimulus_Control_E,
+      //   videoUrl: 'https://www.youtube.com/embed/-8n_SPzN5Y4?enablejsapi=1&rel=0',
+      //   fileName: 'Stimulus_Control_E',
+      //   icon: 'BedDouble',
+      // },
+      // {
+      //   id: 'r_relaxation',
+      //   title: 'Autogenic Relaxation',
+      //   videoUrl: 'https://www.youtube.com/embed/H62t26iYF9o?si=zchGwlBqCObJ7GcT&enablejsapi=1&rel=0',
+      //   fileName: 'Autogenic Relaxation',
+      //   icon: 'Wind',
+      // },
+      // {
+      //   id: 'r_progressive',
+      //   title: 'Progressive Muscle Relaxation',
+      //   videoUrl: 'https://www.youtube.com/embed/Pgay-cVYLjI?si=ZwEKbjV2Cc-aMdAD&enablejsapi=1&rel=0',
+      //   fileName: 'Progressive Muscle Relaxation',
+      //   icon: 'Wind',
+      // },
     ],
   },
 };

@@ -14,6 +14,8 @@ import {
   Play,
   SkipBack,
   SkipForward,
+  Moon,
+  Bed,
 } from 'lucide-react';
 import PatientSidebarShell from './patient/PatientSidebarShell';
 import {
@@ -43,6 +45,46 @@ type ModuleSummaries = {
   contents: React.ReactNode;
 
 };
+
+
+
+type ResourceLink = {
+  label: string;
+  url: string;
+};
+
+type StaticResource = {
+  id: string;
+  title: string;
+  description?: string;
+  icon: React.ComponentType<{ size?: number; color?: string }>;
+  downloadUrl?: string,
+  fileName?: string,
+  path?: string;
+  links?: ResourceLink[];
+};
+
+const staticResources: StaticResource[] = [
+  {
+    id: 'act_interfere_sleep',
+    title: 'Activities that Interfere with Sleep',
+    icon: Bed,
+    downloadUrl: '../../../public/assets/Activities-that-Interfere-with-Sleep.pdf',
+  },
+  {
+    id: 'sleep_hygiene',
+    title: 'Sleep Hygiene',
+    icon: Moon,
+    downloadUrl: '../../../public/assets/Sleep-Hygiene.pdf',
+  },
+  {
+    id: 'stim_control_instr',
+    title: 'Stimulus Control Instructions',
+    icon: Bed,
+    downloadUrl: '../../../public/assets/Stimulus-Control-Instructions.pdf',
+  },
+
+];
 
 
 
@@ -87,6 +129,16 @@ export default function SleepModulePage() {
   const [nextModuleData, setNextModuleData] = useState<any>(null);
 
   const [people, setPeople] = useState<'All' | 'Some' | 'None' | ''>('');
+  const [expandedResourceIds, setExpandedResourceIds] = useState<Record<string, boolean>>({});
+  const { resourceId } = useParams();
+
+  const toggleResourceLinks = (resourceId: string) => {
+    setExpandedResourceIds((prev) => ({
+      ...prev,
+      [resourceId]: !prev[resourceId],
+    }));
+  };
+
 
 
   
@@ -1308,6 +1360,127 @@ export default function SleepModulePage() {
 
              
             </div>
+
+            <section>
+            <h2 className="mb-1" style={{ fontSize: '18px', fontWeight: 600, color: '#1A1A2E' }}>
+              Week {module.weekNumber} Resources
+            </h2>
+            <p className="mb-4" style={{ fontSize: '14px', color: '#6B7280' }}>
+              Reference resources from your weekly program.
+            </p>
+            <div className="grid grid-cols-1 gap-[14px] md:grid-cols-2 lg:grid-cols-3">
+              {staticResources.map((resource) => {
+                const Icon = resource.icon;
+                return (
+                  <div
+                    key={resource.id}
+                    className="rounded-[12px] bg-white p-4 flex flex-col"
+                    style={{ border: '0.5px solid #E9D5FF' }}
+                  >
+                    <div className="mb-3 inline-flex self-start rounded-[10px] p-2.5 " style={{ backgroundColor: '#F3E8FF' }}>
+                      <Icon size={20} color="#7200CA" />
+                    </div>
+                    <h3 style={{ fontSize: '14px', color: '#1A1A2E', fontWeight: 600 }}>{resource.title}</h3>
+                    <p style={{ fontSize: '13px', color: '#6B7280', lineHeight: 1.6 }}>{resource.description}</p>
+                    <div className="pt-3">
+                    {/* {resource.path && (
+                      <button
+                        onClick={() => navigate(resource.path)}
+                        className="rounded-[8px] px-3 py-1.5"
+                        style={{
+                          border: '0.5px solid #C4B5FD',
+                          color: '#7200CA',
+                          backgroundColor: 'white',
+                          fontSize: '12px',
+                          fontWeight: 500,
+                        }}
+                      >
+                        Open Resource
+                      </button>
+                    )} */}
+
+                    {resource.downloadUrl && (
+                      <a
+                        href={resource.downloadUrl}
+                        download={resource.fileName || true}
+                        className="btn-download"
+                        style={{
+                          border: '0.5px solid #C4B5FD',
+                          color: '#7200CA',
+                          backgroundColor: 'white',
+                          fontSize: '12px',
+                          fontWeight: 500,
+                        }}
+                      >
+                        Download PDF
+                      </a>
+                    )}
+
+                    {resource.links && (
+                      <div>
+                        <button
+                          onClick={() => toggleResourceLinks(resource.id)}
+                          className="rounded-[8px] px-3 py-1.5"
+                          style={{
+                            border: '0.5px solid #C4B5FD',
+                            color: '#7200CA',
+                            backgroundColor: 'white',
+                            fontSize: '12px',
+                            fontWeight: 500,
+                          }}
+                        >
+                          View Resources
+                        </button>
+
+                        {expandedResourceIds[resource.id] && (
+                          <div
+                            className="mt-3 rounded-[10px] px-3 py-2"
+                            style={{ border: '0.5px solid #E9D5FF', backgroundColor: '#F9FAFB' }}
+                          >
+                            <ul className="space-y-2">
+                              {resource.links.map((link) => (
+                                <li key={link.url || link.label}>
+                                  {link.url ? (
+                                  <span style={{}}>
+                                  <a
+                                    href={link.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="underline hover:opacity-90"
+                                    style={{ fontSize: '13px', color: '#7200CA', fontWeight: 700 }}
+                                  >
+                                    {link.label}
+                                    
+                                    </a>
+                                    <span style={{display: 'inline-block', marginLeft: '10px', fontSize: '13px', color: '#4c4c4c', fontWeight: 500, }}>
+                                        
+                                      {link.notes} 
+                                    </span>
+                                  </span>
+                                  
+                                  ) : (
+                                    <span>
+                                    <span style={{fontSize: '13px', color: '#7200CA', fontWeight: 700}}>
+                                      {link.label} 
+                                    </span>
+                                    <span style={{display: 'inline-block', marginLeft: '10px', fontSize: '13px', color: '#4c4c4c', fontWeight: 500}}>
+                                      {link.notes} 
+                                    </span>
+                                    </span>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
 
             {/* Previous Week Resources */}
             {(() => {
