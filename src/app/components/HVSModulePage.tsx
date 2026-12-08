@@ -480,7 +480,7 @@ export default function HVSModulePage() {
               Close
             </button>
   
-            <button
+            <a
               className="rounded-lg px-4 py-2 cursor-pointer flex justify-end"
               style={{
                 backgroundColor: '#7200CA',
@@ -489,10 +489,13 @@ export default function HVSModulePage() {
                 fontWeight: 600,
                 marginTop: '3%'
               }}
-              onClick={handleClose}
+              href='https://preserve-mci-main-one.vercel.app/assets/HVS-Summary.pdf'
+              download
+              target="_blank"
+              rel="noopener noreferrer"
             >
               Download
-            </button>
+            </a>
           </div>
         </>
       )
