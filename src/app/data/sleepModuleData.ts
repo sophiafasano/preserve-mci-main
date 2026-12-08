@@ -1,19 +1,8 @@
 import Week_2_recap_E from '../components/videos/Week_2_recap_E.mov'
 import Week_3_Recap from '../components/videos/Week_3_Recap.mov'
 
-import MINDDiet3 from '../components/images/MINDDiet3'
 
-import Testing from '../../../public/assets/Testing.odt'
 
-const CBTi_Week_1_Video_1_P = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/CBTi_Week_1_Video_1_P.mov'
-const CBTi_Week_2_Video_1_P = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/CBTi_Week_2_Video_1_P.mov'
-const CBTi_Week_3_Video_1_P = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/CBTi_Week_3_Video_1_P.mov'
-const CBTi_Week_4_Video_1_P = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/CBTi_Week_4_Video_1_P.mov'
-const Maladaptive_Thoughts_Week_3 = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/Maladaptive_Thoughts_Week_3_CG.mov'
-const Sleep_Hygiene_E = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/Sleep_Hygiene_E_CG.mov'
-const Stimulus_Control_E = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/Stimulus_Control_E_CG.mov'
-const Week_1_recap_E = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/Week_1_recap_E_CG.mov'
-const Activities_Video = 'https://mhrnrxuaxlwh4zav.public.blob.vercel-storage.com/Activities_that_Interfer_with_sleep.mov'
 
 export type SleepModuleWeekKey = 'week1' | 'week2' | 'week3' | 'week4';
 export const SleepModuleWeekOrder = ['week1', 'week2', 'week3', 'week4']

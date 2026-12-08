@@ -55,31 +55,39 @@ export interface DietStats {
 
 /* ── Supabase sync helpers ─────────────────────────────────── */
 
+function toNumber(value: unknown): number {
+  return parseInt(String(value), 10) || 0;
+}
+
+function toBoolean(value: unknown): boolean {
+  return value === true || value === 'true';
+}
+
 function toDietLogRow(log: DietLogData, userId: string) {
   return {
     local_id: log.id,
     user_id: userId,
     people: log.people,
 
-    leafyGreens: log.leafyGreens,
-    vegetables: log.vegetables,
-    berries: log.berries,
-    nuts: log.nuts,
-    wholeGrains: log.wholeGrains,
-    seafood: log.seafood,
-    beans: log.beans,
-    chickenOrTurkey: log.chickenOrTurkey,
-    cheese: log.cheese,
-    processedMeat: log.processedMeat,
-    friedFood: log.friedFood,
-    sweets: log.sweets,
-    wine: log.wine,
+    leafyGreens: toNumber(log.leafyGreens),
+    vegetables: toNumber(log.vegetables),
+    berries: toNumber(log.berries),
+    nuts: toNumber(log.nuts),
+    wholeGrains: toNumber(log.wholeGrains),
+    seafood: toNumber(log.seafood),
+    beans: toNumber(log.beans),
+    chickenOrTurkey: toNumber(log.chickenOrTurkey),
+    cheese: toNumber(log.cheese),
+    processedMeat: toNumber(log.processedMeat),
+    friedFood: toNumber(log.friedFood),
+    sweets: toNumber(log.sweets),
+    wine: toNumber(log.wine),
 
     wakeUp: log.wakeUp,
     firstMealTime: log.firstMealTime,
     lastSnack: log.lastSnack,
     bedTime: log.bedTime,
-    consumeCal: log.consumeCal,
+    consumeCal: toBoolean(log.consumeCal),
 
     date: log.date,
   };
@@ -140,7 +148,10 @@ function buildPatch(
     if (updates[key] === undefined) return;
 
     const column = fieldMap[key];
-    if (column) patch[column] = updates[key];
+    //if (column) patch[column] = updates[key];
+    if (column) {
+      patch[column] = key === 'consumeCal' ? toBoolean(updates[key]) : updates[key];
+    }
   });
 
   return patch;

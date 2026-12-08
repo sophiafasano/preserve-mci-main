@@ -69,7 +69,8 @@ const staticResources: StaticResource[] = [
     id: 'act_interfere_sleep',
     title: 'Activities that Interfere with Sleep',
     icon: Bed,
-    downloadUrl: '../../../public/assets/Activities-that-Interfere-with-Sleep.pdf',
+    //downloadUrl: '../../../public/assets/Activities-that-Interfere-with-Sleep.pdf',
+    downloadUrl: 'https://preserve-mci-main-one.vercel.app/assets/Activities-that-Interfere-with-Sleep.pdf'
   },
   {
     id: 'sleep_hygiene',
