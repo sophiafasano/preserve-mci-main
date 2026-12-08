@@ -417,7 +417,7 @@ export default function HVSModulePage() {
               fontSize: '28px'
             }}
           >
-            <strong>Module 1 Summary: Hearing, Vision, and Staying Connected </strong>
+            <strong>Module 4 Summary: Hearing, Vision, and Staying Connected </strong>
           </h2>
   
           <div style={{fontSize: '22px'}}>
@@ -917,7 +917,7 @@ export default function HVSModulePage() {
                       fontSize: '14px',
                       fontWeight: 600
                     }}
-                  >Week {module.weekNumber} Summary</button>
+                  >Week 4 Summary</button>
                    
                 
                 </div>

@@ -918,7 +918,7 @@ export default function HeartModulePage() {
                       fontSize: '14px',
                       fontWeight: 600
                     }}
-                  >Week {module.weekNumber} Summary</button>
+                  >Week 1 Summary</button>
                    
                 
                 </div>

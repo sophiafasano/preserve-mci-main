@@ -11,6 +11,8 @@ import {
   Play,
   SkipBack,
   SkipForward,
+  Bed,
+  Moon,
 } from 'lucide-react';
 import PatientSidebarShell from './patient/PatientSidebarShell';
 import CaregiverSidebarShell from './caregiver/CaregiverSidebarShell'
@@ -41,6 +43,27 @@ type ModuleSummaries = {
   contents: React.ReactNode;
 
 };
+
+type ResourceLink = {
+  label: string;
+  url: string;
+};
+
+type StaticResource = {
+  id: string;
+  title: string;
+  icon: React.ComponentType<{ size?: number; color?: string }>;
+  downloadUrl?: string,
+};
+
+const staticResources: StaticResource[] = [
+  {
+    id: 'act_interfere_sleep',
+    title: 'Activities that Interfere with Sleep',
+    icon: Bed,
+    downloadUrl: 'https://preserve-mci-main-one.vercel.app/assets/Common_Unhelpful_Thoughts.pdf'
+  },
+];
 
 
 export default function CognitiveEngagementModulePage() {
@@ -419,7 +442,7 @@ export default function CognitiveEngagementModulePage() {
             fontSize: '28px'
           }}
         >
-          <strong>Module 1 Summary: Keeping Your Mind Active </strong>
+          <strong>Module 3 Summary: Keeping Your Mind Active </strong>
         </h2>
 
         <div style={{fontSize: '22px'}}>
@@ -482,7 +505,7 @@ export default function CognitiveEngagementModulePage() {
             Close
           </button>
 
-          <button
+          <a
             className="rounded-lg px-4 py-2 cursor-pointer flex justify-end"
             style={{
               backgroundColor: '#7200CA',
@@ -491,10 +514,13 @@ export default function CognitiveEngagementModulePage() {
               fontWeight: 600,
               marginTop: '3%'
             }}
-            onClick={handleClose}
+            href='https://preserve-mci-main-one.vercel.app/assets/Cogengage-Summary.pdf'
+            download
+            target="_blank"
+            rel="noopener noreferrer"
           >
             Download
-          </button>
+          </a>
         </div>
       </>
     )
@@ -925,7 +951,7 @@ export default function CognitiveEngagementModulePage() {
                       fontSize: '14px',
                       fontWeight: 600
                     }}
-                  >Week {module.weekNumber} Summary</button>
+                  >Week 3 Summary</button>
                    
                 
                 </div>

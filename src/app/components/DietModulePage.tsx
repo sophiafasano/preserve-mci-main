@@ -417,7 +417,7 @@ export default function DietModulePage() {
               fontSize: '28px'
             }}
           >
-            <strong>Module 1 Summary: Food and Your Brain  </strong>
+            <strong>Module 2 Summary: Food and Your Brain  </strong>
           </h2>
   
           <div style={{fontSize: '22px'}}>
@@ -917,7 +917,7 @@ export default function DietModulePage() {
                       fontSize: '14px',
                       fontWeight: 600
                     }}
-                  >Week {module.weekNumber} Summary</button>
+                  >Week 2 Summary</button>
                    
                 
                 </div>

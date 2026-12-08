@@ -76,13 +76,13 @@ const staticResources: StaticResource[] = [
     id: 'sleep_hygiene',
     title: 'Sleep Hygiene',
     icon: Moon,
-    downloadUrl: '../../../public/assets/Sleep-Hygiene.pdf',
+    downloadUrl: 'https://preserve-mci-main-one.vercel.app/assets/Sleep-Hygiene.pdf',
   },
   {
     id: 'stim_control_instr',
     title: 'Stimulus Control Instructions',
     icon: Bed,
-    downloadUrl: '../../../public/assets/Stimulus-Control-Instructions.pdf',
+    downloadUrl: 'https://preserve-mci-main-one.vercel.app/assets/Stimulus-Control-Instructions.pdf',
   },
 
 ];
