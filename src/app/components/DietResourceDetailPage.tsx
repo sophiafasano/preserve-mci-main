@@ -10,6 +10,7 @@ type ResourceItem = {
 type ResourceContent = {
   title: string;
   subtitle: string;
+  downloadLink?: string,
   sections: Array<{
     //heading: string;
     items: ResourceItem[];
@@ -17,32 +18,10 @@ type ResourceContent = {
 };
 
 const resourceContentMap: Record<string, ResourceContent> = {
-  'mind-diet': {
-    title: 'Mind Diet',
-    subtitle: 'Behaviors and environmental factors that can delay sleep onset or disrupt sleep continuity.',
-    sections: [
-      {
-        heading: 'Activities that Interfere with Sleep',
-        items: [
-          { text: 'Frequent napping' },
-          { text: 'Inconsistent bedtimes or morning wake-up times' },
-          { text: 'Frequently spending an excessive length of time in bed' },
-          { text: 'Using substances that disrupt sleep close to bedtime (alcohol, caffeine, tobacco)' },
-          { text: 'Exercise or a hot bath too near bedtime' },
-          { text: 'Stimulating activities too close to bedtime' },
-          { text: 'Using the bed for non-sleep-related activities (watching television, reading, snacking)' },
-          { text: 'Uncomfortable bed' },
-          { text: 'Unsupportive bedroom environment (too much light, hot, cold, noise)' },
-          { text: 'Working or discussing stressful topics before bed' },
-          { text: 'Consuming excessive liquids (>8 oz) within 2 hours of bed' },
-          { text: 'Engaging in mental activities while in bed (thinking, planning, reminiscing)' },
-        ],
-      },
-    ],
-  },
   'breakfast-ideas': {
     title: 'Breakfast Ideas',
     subtitle: 'Ideas for a healthy breakfast.',
+    downloadLink: 'https://preserve-mci-main-one.vercel.app/assets/Breakfast.pdf',
     sections: [
       {
         //heading: 'Meals',
@@ -69,6 +48,7 @@ const resourceContentMap: Record<string, ResourceContent> = {
   'lunch-ideas': {
     title: 'Lunch Ideas',
     subtitle: 'Ideas for a healthy lunch.',
+    downloadLink: 'https://preserve-mci-main-one.vercel.app/assets/Lunch.pdf',
     sections: [
       {
         //heading: 'Meals',
@@ -95,6 +75,7 @@ const resourceContentMap: Record<string, ResourceContent> = {
   'dinner-ideas': {
     title: 'Dinner Ideas',
     subtitle: 'Ideas for a healthy dinner.',
+    downloadLink: 'https://preserve-mci-main-one.vercel.app/assets/Dinner.pdf',
     sections: [
       {
         //heading: 'Meals',
@@ -139,6 +120,7 @@ const resourceContentMap: Record<string, ResourceContent> = {
   'low-effort-meals': {
     title: 'Quick, No-Cook, or Low-Effort Meals',
     subtitle: 'Ideas for a low-effort, healthy meals.',
+    downloadLink: 'https://preserve-mci-main-one.vercel.app/assets/Quick_Meals.pdf',
     sections: [
       {
         //heading: 'Meals',
@@ -221,6 +203,27 @@ export default function DietResourceDetailPage() {
           <ArrowLeft size={16} />
           <span>Back to Modules</span>
         </button>
+
+        <div className="flex justify-end w-full mb-6">
+          <a
+              className="rounded-lg px-4 py-2 cursor-pointer inline-flex gap-1.5 hover:opacity-90"
+              style={{
+                backgroundColor: '#7200CA',
+                color: 'white',
+                fontSize: '14px',
+                fontWeight: 600,
+                //marginTop: '3%'
+              }}
+              href={content.downloadLink}
+              download="Interfere_Activities.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download
+          </a>  
+
+
+        </div>
 
         <div className="rounded-[12px] bg-white p-6" style={{ border: '0.5px solid #E9D5FF' }}>
           <div className="mb-5 flex items-start gap-3">

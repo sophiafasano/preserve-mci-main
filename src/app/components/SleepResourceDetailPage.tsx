@@ -45,6 +45,7 @@ const resourceContentMap: Record<string, ResourceContent> = {
   'stimulus-control': {
     title: 'Stimulus Control Instructions',
     subtitle: 'Rebuild a strong sleep association with your bed and bedroom.',
+    downloadLink:'https://preserve-mci-main-one.vercel.app/assets/Stimulus_Control.pdf',
     sections: [
       {
         heading: 'Stimulus Control Instructions',
@@ -67,6 +68,7 @@ const resourceContentMap: Record<string, ResourceContent> = {
   'sleep-hygiene': {
     title: 'Sleep Hygiene',
     subtitle: 'Lifestyle recommendations that support better sleep quality and continuity.',
+    downloadLink: 'https://preserve-mci-main-one.vercel.app/assets/Sleep_Hygiene',
     sections: [
       {
         heading: 'Sleep Hygiene',
@@ -143,7 +145,7 @@ export default function SleepResourceDetailPage() {
       <div className="min-h-screen px-6 py-6 lg:px-10" style={{ backgroundColor: '#F9FAFB' }}>
         <div className="mx-auto max-w-6xl">
           <button
-            onClick={() => ( role === "patient" ? navigate('/modules') : navigate('/caregiver/modules'))}
+            onClick={() => ( role === "patient" ? navigate('/sleep-modules') : navigate('/caregiver/sleep-modules'))}
             className="mb-6 inline-flex items-center gap-1.5 hover:opacity-90"
             style={{ color: '#7200CA', fontSize: '13px', fontWeight: 500 }}
           >
@@ -168,7 +170,7 @@ export default function SleepResourceDetailPage() {
 
         
         <button
-          onClick={() => ( role === "patient" ? navigate('/modules') : navigate('/caregiver/modules'))}
+          onClick={() => ( role === "patient" ? navigate('/sleep-modules') : navigate('/caregiver/modules'))}
           className=" inline-flex items-center gap-1.5 hover:opacity-90"
           style={{ color: '#7200CA', fontSize: '13px', fontWeight: 500 }}
         >

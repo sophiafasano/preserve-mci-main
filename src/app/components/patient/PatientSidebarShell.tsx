@@ -24,7 +24,7 @@ import { useCogengageLogs } from '../../hooks/useCogLogs';
 import { useReminders } from '../../hooks/useReminders';
 import { toast } from 'sonner';
 import Dummy from '../DummyDashboard';
-
+import { modulesAPI, type ModuleType, type ModuleWithProgress, type ModulesSummary } from '../../utils/modulesAPI';
 
 
 interface PatientSidebarShellProps {
@@ -57,17 +57,62 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
   const { cogengageLogs, addCogengageLog } = useCogengageLogs();
   const [ cogengageTipsOpen, setCogengageTipsOpen] = useState(false);
 
-
-  const today = new Date().toDateString();
-  const hasLoggedSleepToday = sleepLogs.some((log) => new Date(log.date).toDateString() === today);
-      
-
   
+
+  const [dietLocked, setDietLocked] = useState(true);
+  const [cogengageLocked, setCogengageLocked] = useState(true);
+
+  const [dietDaysLeft, setDietDaysLeft] = useState(0);
+  const [cogengageDaysLeft, setCogengageDaysLeft] = useState(0);
+
+
+  useEffect(() => {
+    async function checkModuleLocks() {
+      try {
+        const sleepStartedAt = await modulesAPI.getFirstStartedAt('sleep');
+        const elapsed = sleepStartedAt -  Date.now();
+
+          if (sleepStartedAt) {
+            const fiveWeeks = 35 * 24 * 60 * 60 * 1000;
+            const unlocked = Date.now() >= sleepStartedAt + fiveWeeks;
+            const dietRemaining = Math.max(0, fiveWeeks - elapsed)
+            setDietDaysLeft(Math.ceil(dietRemaining / (24 * 60 * 60 * 1000)))
+
+            setDietLocked(!unlocked);
+          } else {
+            setDietLocked(true);
+          }
+
+          if (sleepStartedAt) {
+            const sixWeeks = 42 * 24 * 60 * 60 * 1000;
+            const unlocked = Date.now() >= sleepStartedAt + sixWeeks;
+            const cogengageRemaining = Math.max(0, sixWeeks - elapsed)
+            setCogengageDaysLeft(Math.ceil(cogengageRemaining / (24 * 60 * 60 * 1000)))
+
+            setCogengageLocked(!unlocked);
+          } else {
+            setCogengageLocked(true);
+          }
+
+        } catch (error) {
+          console.error('Error')
+    }
+  }
+
+    checkModuleLocks();
     
+  }, []);
+
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const handleOpen = () => setIsOpen(true);
   const handleClose = () => setIsOpen(false);
+
+  const today = new Date().toDateString();
+
+  const hasLoggedSleepToday = sleepLogs.some((log) => new Date(log.date).toDateString() === today);
+  const hasLoggedDietToday = dietLogs.some((log) => new Date(log.date).toDateString() === today);
+  const hasLoggedCogToday = cogengageLogs.some((log) => new Date(log.date).toDateString() === today);
 
   useEffect(() => {
     const handler = () => setSleepTipsOpen(true);
@@ -77,11 +122,10 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
 
   useEffect(() => {
     const handleOpenSleepLog = () => {
-      const today = new Date().toDateString();
-      const hasLoggedToday = sleepLogs.some((log) => new Date(log.date).toDateString() === today);
-      if (hasLoggedToday) {
-        //setSleepLogOpen(true);
-        toast.error("You've already logged your sleep for today");
+       
+      if (hasLoggedSleepToday) {
+        setSleepLogOpen(true);
+        toast.error("You've already logged your sleep for today. You may update your sleep log if you'd like.");
       } else {
         setSleepLogOpen(true);
       }
@@ -92,11 +136,9 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
 
   useEffect(() => {
     const handleOpenDietLog = () => {
-      const today = new Date().toDateString();
-      const hasLoggedToday = dietLogs.some((log) => new Date(log.date).toDateString() === today);
-      if (hasLoggedToday) {
+      if (hasLoggedDietToday) {
         //setDietLogOpen(true);
-        toast.error("You've already logged your diet for today");
+        toast.error("You've already logged your diet for today. You may update your diet log if you'd like.");
       } else {
         setDietLogOpen(true);
       }
@@ -107,11 +149,9 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
 
   useEffect(() => {
     const handleOpenCogengageLog = () => {
-      const today = new Date().toDateString();
-      const hasLoggedToday = cogengageLogs.some((log) => new Date(log.date).toDateString() === today);
-      if (hasLoggedToday) {
+      if (hasLoggedCogToday) {
         //setCogengageLogOpen(true);
-        toast.error("You've already logged your cognitive engagement for today");
+        toast.error("You've already logged your cognitive engagement for today. You may update your log if you'd like.");
       } else {
         setCogengageLogOpen(true);
       }
@@ -232,7 +272,7 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
                     padding: '10px',
                     color: '#7200CA',
                     textAlign: 'center',
-                    fontSize: '28px'
+                    fontSize: '44px'
                   }}
                  >
                   <strong>Wellness Logs</strong>
@@ -248,31 +288,68 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
                   marginTop: '3%'
                 }}
                 onClick={() => window.dispatchEvent(new Event('open-sleep-log'))}
-                >Sleep Log</button>
+                >Sleep Log
+                <div className="flex items-center justify-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={hasLoggedSleepToday}
+                    readOnly
+                    className="w-4 h-4 accent-purple-200 w-[25%] h-auto aspect-square"
+                  />
+                </div></button>
 
                 <button
                 className="rounded-lg px-4 py-2 cursor-pointer  "
+                disabled={dietLocked}
                 style={{
                   backgroundColor: '#7200CA',
                   color: 'white',
                   fontSize: '24px',
                   fontWeight: 600,
-                  marginTop: '3%'
+                  marginTop: '3%',
+                  cursor: dietLocked ? 'not-allowed' : 'pointer',
+                  opacity: dietLocked ? 0.5 : 1,
                 }}
                 onClick={() => window.dispatchEvent(new Event('open-diet-log'))}
-                >Diet Log</button>
+                
+                >Diet Log
+                {dietLocked && (<p className="mt-2 text-sm text-gray-400"> Unlocks in {dietDaysLeft} {dietDaysLeft === 1 ? 'day' : 'days'}</p>)}
+                {!dietLocked && (<div className="flex items-center justify-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={hasLoggedDietToday}
+                    readOnly
+                    className="w-4 h-4 accent-purple-200 w-[25%] h-auto aspect-square"
+                  />
+                </div>)}
+                
+                </button>
 
                 <button
                 className="rounded-lg px-4 py-2 cursor-pointer  "
+                disabled={cogengageLocked}
+                
                 style={{
                   backgroundColor: '#7200CA',
                   color: 'white',
                   fontSize: '24px',
                   fontWeight: 600,
-                  marginTop: '3%'
+                  marginTop: '3%',
+                  cursor: dietLocked ? 'not-allowed' : 'pointer',
+                  opacity: dietLocked ? 0.5 : 1,
                 }}
                 onClick={() => window.dispatchEvent(new Event('open-cogengage-log'))}
-                >Cognitive Engagement Log</button>
+                >Cognitive <br></br>Engagement Log
+                {cogengageLocked && (<p className="mt-2 text-sm text-gray-400"> Unlocks in {cogengageDaysLeft} {cogengageDaysLeft === 1 ? 'day' : 'days'}</p>)}
+                {!cogengageLocked && (<div className="flex items-center justify-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={hasLoggedCogToday}
+                    readOnly
+                    className="w-4 h-4 accent-purple-200 w-[16%] h-auto aspect-square"
+                  />
+                </div>)}
+                </button>
               </div>
 
                 <button

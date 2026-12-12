@@ -85,6 +85,27 @@ export default function MindDietPage(){
           <span>Back to Modules</span>
         </button>
 
+        <div className="flex justify-end w-full mb-6">
+          <a
+              className="rounded-lg px-4 py-2 cursor-pointer inline-flex gap-1.5 hover:opacity-90"
+              style={{
+                backgroundColor: '#7200CA',
+                color: 'white',
+                fontSize: '14px',
+                fontWeight: 600,
+                //marginTop: '3%'
+              }}
+              href='https://preserve-mci-main-one.vercel.app/assets/MIND_Diet.pdf'
+              download="Interfere_Activities.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download
+          </a>  
+
+
+        </div>
+
         <body>
             <div id="mindDiet-container"></div>
         </body>
