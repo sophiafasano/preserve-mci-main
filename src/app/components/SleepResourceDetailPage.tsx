@@ -10,6 +10,7 @@ type ResourceItem = {
 type ResourceContent = {
   title: string;
   subtitle: string;
+  downloadLink?: string;
   sections: Array<{
     heading: string;
     items: ResourceItem[];
@@ -20,6 +21,7 @@ const resourceContentMap: Record<string, ResourceContent> = {
   'activities-that-interfere-with-sleep': {
     title: 'Activities that Interfere with Sleep',
     subtitle: 'Behaviors and environmental factors that can delay sleep onset or disrupt sleep continuity.',
+    downloadLink: 'https://preserve-mci-main-one.vercel.app/assets/Interfere_Activities.pdf',
     sections: [
       {
         heading: 'Activities that Interfere with Sleep',
@@ -163,14 +165,43 @@ export default function SleepResourceDetailPage() {
   return (
     <div className="min-h-screen px-6 py-6 lg:px-10" style={{ backgroundColor: '#F9FAFB' }}>
       <div className="mx-auto max-w-6xl">
+
+        
         <button
           onClick={() => ( role === "patient" ? navigate('/modules') : navigate('/caregiver/modules'))}
-          className="mb-6 inline-flex items-center gap-1.5 hover:opacity-90"
+          className=" inline-flex items-center gap-1.5 hover:opacity-90"
           style={{ color: '#7200CA', fontSize: '13px', fontWeight: 500 }}
         >
           <ArrowLeft size={16} />
           <span>Back to Modules</span>
+
         </button>
+        
+        <div className="flex justify-end w-full mb-6">
+          <a
+              className="rounded-lg px-4 py-2 cursor-pointer inline-flex gap-1.5 hover:opacity-90"
+              style={{
+                backgroundColor: '#7200CA',
+                color: 'white',
+                fontSize: '14px',
+                fontWeight: 600,
+                //marginTop: '3%'
+              }}
+              href={content.downloadLink}
+              download="Interfere_Activities.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download
+          </a>  
+
+
+        </div>
+        
+
+        
+
+        
 
         <div className="rounded-[12px] bg-white p-6" style={{ border: '0.5px solid #E9D5FF' }}>
           <div className="mb-5 flex items-start gap-3">
@@ -184,6 +215,8 @@ export default function SleepResourceDetailPage() {
               </p>
             </div>
           </div>
+
+          
 
           <div className="space-y-6">
             {content.sections.map((section) => (

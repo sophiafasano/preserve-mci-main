@@ -1416,6 +1416,8 @@ export default function SleepModulePage() {
                     {resource.downloadUrl && (
                       <a
                         href={resource.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         download={resource.fileName || true}
                         className="btn-download"
                         style={{
@@ -1424,6 +1426,7 @@ export default function SleepModulePage() {
                           backgroundColor: 'white',
                           fontSize: '12px',
                           fontWeight: 500,
+                          
                         }}
                       >
                         Download PDF
