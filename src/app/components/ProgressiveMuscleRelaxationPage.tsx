@@ -10,7 +10,7 @@ export default function ProgressiveMuscleRelaxationPage() {
       <div className="min-h-screen px-6 py-8 lg:px-10" style={{ backgroundColor: '#F9FAFB' }}>
         <div className="mx-auto max-w-6xl">
           <button
-            onClick={() => navigate('/modules')}
+            onClick={() => navigate('/sleep-modules')}
             className="mb-6 inline-flex items-center gap-1.5 hover:opacity-90"
             style={{ color: '#7200CA', fontSize: '13px', fontWeight: 500 }}
           >
