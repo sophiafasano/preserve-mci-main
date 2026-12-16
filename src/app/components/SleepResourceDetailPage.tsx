@@ -68,7 +68,7 @@ const resourceContentMap: Record<string, ResourceContent> = {
   'sleep-hygiene': {
     title: 'Sleep Hygiene',
     subtitle: 'Lifestyle recommendations that support better sleep quality and continuity.',
-    downloadLink: 'https://preserve-mci-main-one.vercel.app/assets/Sleep_Hygiene',
+    downloadLink: 'https://preserve-mci-main-one.vercel.app/assets/Sleep_Hygiene.pdf',
     sections: [
       {
         heading: 'Sleep Hygiene',

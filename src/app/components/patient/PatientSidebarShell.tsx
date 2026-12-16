@@ -125,7 +125,11 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
        
       if (hasLoggedSleepToday) {
         setSleepLogOpen(true);
-        toast.error("You've already logged your sleep for today. You may update your sleep log if you'd like.");
+        toast.error("You've already logged your sleep for today. You may update your sleep log if you'd like.", {
+          style : {
+            fontSize: "18px"
+          }
+        });
       } else {
         setSleepLogOpen(true);
       }
@@ -138,7 +142,11 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
     const handleOpenDietLog = () => {
       if (hasLoggedDietToday) {
         //setDietLogOpen(true);
-        toast.error("You've already logged your diet for today. You may update your diet log if you'd like.");
+        toast.error("You've already logged your diet for today. You may update your diet log if you'd like.", {
+          style : {
+            fontSize: "18px"
+          }
+        });
       } else {
         setDietLogOpen(true);
       }
@@ -150,8 +158,12 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
   useEffect(() => {
     const handleOpenCogengageLog = () => {
       if (hasLoggedCogToday) {
-        //setCogengageLogOpen(true);
-        toast.error("You've already logged your cognitive engagement for today. You may update your log if you'd like.");
+        setCogengageLogOpen(true);
+        toast.error("You've already logged your cognitive engagement for today. You may update your log if you'd like.", {
+          style : {
+            fontSize: "18px"
+          }
+        });
       } else {
         setCogengageLogOpen(true);
       }
@@ -339,7 +351,7 @@ export default function PatientSidebarShell({ children }: PatientSidebarShellPro
                   opacity: dietLocked ? 0.5 : 1,
                 }}
                 onClick={() => window.dispatchEvent(new Event('open-cogengage-log'))}
-                >Cognitive <br></br>Engagement Log
+                >Cognitive Log
                 {cogengageLocked && (<p className="mt-2 text-sm text-gray-400"> Unlocks in {cogengageDaysLeft} {cogengageDaysLeft === 1 ? 'day' : 'days'}</p>)}
                 {!cogengageLocked && (<div className="flex items-center justify-center gap-2">
                   <input
